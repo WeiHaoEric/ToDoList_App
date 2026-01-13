@@ -1,0 +1,74 @@
+name: Deploy to GitHub Pages
+
+# 觸發條件：當推送到 main 分支時
+on:
+  push:
+    branches:
+      - main
+  # 允許手動觸發
+  workflow_dispatch:
+
+# 設置權限
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 只允許一個部署同時進行
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # 程式碼檢查任務
+  lint:
+    runs-on: ubuntu-latest
+    name: 🔍 程式碼品質檢查
+    
+    steps:
+      - name: 📥 檢出代碼
+        uses: actions/checkout@v4
+
+      - name: 🟢 設置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: 📦 安裝依賴
+        run: npm ci
+
+      - name: 🔍 執行 ESLint 檢查
+        run: npm run lint
+        continue-on-error: true
+
+      - name: ✨ 執行 Prettier 檢查
+        run: npm run format:check
+        continue-on-error: true
+
+  # 部署任務
+  deploy:
+    runs-on: ubuntu-latest
+    name: 🚀 部署到 GitHub Pages
+    needs: lint
+    
+    steps:
+      - name: 📥 檢出代碼
+        uses: actions/checkout@v4
+
+      - name: 🔧 配置 GitHub Pages
+        uses: actions/configure-pages@v4
+
+      - name: 📦 上傳網站文件
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: 🚀 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: ✅ 部署完成
+        run: |
+          echo "🎉 網站已成功部署！"
+          echo "🌐 網址：https://weihaoeric.github.io/ToDoList_App/"

@@ -1,0 +1,38 @@
+name: CI - Code Quality Check
+
+# 觸發條件：Pull Request 或推送到任何分支
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  # 程式碼品質檢查
+  quality-check:
+    runs-on: ubuntu-latest
+    name: 🔍 程式碼品質檢查
+    
+    steps:
+      - name: 📥 檢出代碼
+        uses: actions/checkout@v4
+
+      - name: 🟢 設置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: 📦 安裝依賴
+        run: npm ci
+
+      - name: 🔍 執行 ESLint
+        run: npm run lint
+
+      - name: ✨ 執行 Prettier 格式檢查
+        run: npm run format:check
+
+      - name: ✅ 檢查通過
+        run: echo "🎉 所有程式碼品質檢查都通過了！"

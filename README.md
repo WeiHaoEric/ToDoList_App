@@ -1,5 +1,8 @@
 # TODO LIST APP
 
+![Deploy Status](https://github.com/WeiHaoEric/ToDoList_App/actions/workflows/deploy.yml/badge.svg)
+![CI Status](https://github.com/WeiHaoEric/ToDoList_App/actions/workflows/ci.yml/badge.svg)
+
 一個簡潔美觀的待辦事項應用程式，使用純 HTML、CSS 和 JavaScript 開發。
 
 ## 🌐 線上預覽
