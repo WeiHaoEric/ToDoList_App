@@ -2,6 +2,12 @@
 
 一個簡潔美觀的待辦事項應用程式，使用純 HTML、CSS 和 JavaScript 開發。
 
+## 🌐 線上預覽
+
+✨ **立即體驗：[https://weihaoeric.github.io/ToDoList_App/](https://weihaoeric.github.io/ToDoList_App/)**
+
+> 無需安裝，直接在瀏覽器中使用！
+
 ## 功能特色
 
 - ✨ 新增待辦事項
