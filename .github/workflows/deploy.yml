@@ -20,37 +20,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # 程式碼檢查任務
-  lint:
-    runs-on: ubuntu-latest
-    name: 🔍 程式碼品質檢查
-    
-    steps:
-      - name: 📥 檢出代碼
-        uses: actions/checkout@v4
-
-      - name: 🟢 設置 Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '18'
-          cache: 'npm'
-
-      - name: 📦 安裝依賴
-        run: npm ci
-
-      - name: 🔍 執行 ESLint 檢查
-        run: npm run lint
-        continue-on-error: true
-
-      - name: ✨ 執行 Prettier 檢查
-        run: npm run format:check
-        continue-on-error: true
-
   # 部署任務
   deploy:
     runs-on: ubuntu-latest
     name: 🚀 部署到 GitHub Pages
-    needs: lint
     
     steps:
       - name: 📥 檢出代碼

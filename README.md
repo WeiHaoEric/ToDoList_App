@@ -1,7 +1,6 @@
 # TODO LIST APP
 
 ![Deploy Status](https://github.com/WeiHaoEric/ToDoList_App/actions/workflows/deploy.yml/badge.svg)
-![CI Status](https://github.com/WeiHaoEric/ToDoList_App/actions/workflows/ci.yml/badge.svg)
 
 一個簡潔美觀的待辦事項應用程式，使用純 HTML、CSS 和 JavaScript 開發。
 
@@ -33,60 +32,27 @@ toDoList/
 ├── index.html          # 主要 HTML 文件
 ├── style.css           # 樣式文件
 ├── script.js           # JavaScript 邏輯
-├── package.json        # NPM 配置
-├── .eslintrc.json      # ESLint 配置
-├── .prettierrc.json    # Prettier 配置
 ├── .gitignore          # Git 忽略文件
 └── README.md           # 專案說明
 ```
 
 ## 快速開始
 
-### 1. 直接開啟
+### 方法 1：直接開啟（最簡單）
 
 直接在瀏覽器中開啟 `index.html` 即可使用。
 
-### 2. 使用本地伺服器（推薦）
-
-如果您已安裝 Node.js，可以使用以下方式：
+### 方法 2：使用本地伺服器
 
 ```bash
 # 使用 Python 的簡易伺服器
 python3 -m http.server 8000
 
-# 或使用 Node.js 的 http-server
-npx http-server -p 8000
+# 或使用 PHP
+php -S localhost:8000
 ```
 
 然後在瀏覽器中訪問 `http://localhost:8000`
-
-## 開發工具
-
-### 安裝依賴
-
-```bash
-npm install
-```
-
-### 程式碼檢查（Lint）
-
-```bash
-# 檢查程式碼
-npm run lint
-
-# 自動修復問題
-npm run lint:fix
-```
-
-### 程式碼格式化（Prettier）
-
-```bash
-# 格式化所有文件
-npm run format
-
-# 檢查格式化狀態
-npm run format:check
-```
 
 ## Git 版本控制
 
